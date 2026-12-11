@@ -6,16 +6,17 @@ Freebuff Sites: https://baoding-old-city-e2vleb.freebuff.site (project id `bae16
 
 ## Teleport
 
-The page loads `https://ruanhoo.github.io/teleport/teleport.js` and registers as `baoding`.
-PR that adds Baoding to the shared city list (and lets cities live outside `ruanhoo.github.io`):
+The page loads its own copy of the Teleport client from `teleport/teleport.js` and registers as `baoding`.
+It uses the shared hub at https://ruanhoo.github.io/teleport/ when Baoding is on that list, and the copy of the hub in `teleport/` until then.
+`teleport/cities.json` is the same list plus `baoding`, so the 🌀 button and the in-world portal work now.
+PR that adds Baoding to the shared list and narrows the origin checks to listed cities:
 https://github.com/ruanhoo/teleport/pull/1
-The page checks that list (cross-origin fetch of `cities.json`) and hides the 🌀 button until `baoding` is in it, so the button never looks broken. `?tele=1` forces it on for local tests.
-After the PR is merged and deployed, the button and the in-world portal appear by themselves.
+After it merges, the page switches to the shared hub by itself; the local copy can stay as a fallback.
 
 ## Layout
 
 - `main` branch — source: `baoding/` (the site) plus `worker.js` and `sites.manifest.json` for the Freebuff Sites deploy.
-- `gh-pages` branch — exactly the files GitHub Pages serves (`index.html`, `city.js`, `city.css`, `strings.js`, `js/`). GitHub Pages builds from this branch, folder `/`.
+- `gh-pages` branch — exactly the files GitHub Pages serves (`index.html`, `city.js`, `city.css`, `strings.js`, `js/`, `teleport/`). GitHub Pages builds from this branch, folder `/`.
 
 ## Change the site
 

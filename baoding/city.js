@@ -818,7 +818,7 @@
     }
     return { x: best[0], y: best[1] };
   })();
-  let teleOn = false; // the shared Teleport picker only accepts listed cities; stay hidden until Baoding is listed
+  const teleOn = true;
   if (window.TELE) statics.push({ y: PORTAL.y, f: () => { if (teleOn) window.TELE.draw(g, sx(PORTAL.x), sy(PORTAL.y), cam.z, time, env.n); } });
   buildings.forEach((b) => statics.push({ y: b.y + 6, f: () => drawBuilding(b) }));
   trees.forEach((t) => statics.push({ y: t.y, f: () => drawTree(t) }));
@@ -1399,15 +1399,7 @@
   if (reduceMotion) { paused = true; setBtn('bPause', true); }
   applyStatic(); buildTod(); buildChips(); buildList(); buildPlanSelects(); buildPlanList();
   decree.first = true;
-  // The hub only accepts cities listed in its cities.json, so show the 🌀 button and the portal
-  // only after Baoding is on that list. Use ?tele=1 to force it on for local testing.
-  fetch('https://ruanhoo.github.io/teleport/cities.json', { cache: 'no-store' })
-    .then((r) => r.json()).then((j) => (j.cities || []).some((c) => c.id === 'baoding')).catch(() => false)
-    .then((ok) => {
-      if (!ok && new URLSearchParams(location.search).get('tele') !== '1') return;
-      teleOn = true;
-      if (window.TELE) window.TELE.init({ here: 'baoding', getLang: () => lang });
-    });
+  if (window.TELE) window.TELE.init({ here: 'baoding', getLang: () => lang });
   addLog(esc(tx('decreeFirst')), 'own', true);
   let introSeen = false; try { introSeen = !!localStorage.getItem(INTRO_KEY); } catch (e) { /* ignore */ }
   if (!introSeen && !new URLSearchParams(location.search).has('nointro')) openIntro(0);
