@@ -1398,6 +1398,7 @@
   if (reduceMotion) { paused = true; setBtn('bPause', true); }
   applyStatic(); buildTod(); buildChips(); buildList(); buildPlanSelects(); buildPlanList();
   decree.first = true;
+  if (window.TELE) window.TELE.init({ here: 'baoding', getLang: () => lang });
   addLog(esc(tx('decreeFirst')), 'own', true);
   let introSeen = false; try { introSeen = !!localStorage.getItem(INTRO_KEY); } catch (e) { /* ignore */ }
   if (!introSeen && !new URLSearchParams(location.search).has('nointro')) openIntro(0);
