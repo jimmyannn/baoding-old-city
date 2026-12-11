@@ -9,7 +9,8 @@ Freebuff Sites: https://baoding-old-city-e2vleb.freebuff.site (project id `bae16
 The page loads `https://ruanhoo.github.io/teleport/teleport.js` and registers as `baoding`.
 PR that adds Baoding to the shared city list (and lets cities live outside `ruanhoo.github.io`):
 https://github.com/ruanhoo/teleport/pull/1
-Until that PR is merged, the 🌀 button on this page cannot open the picker: the hub only accepts messages from `ruanhoo.github.io`.
+The page checks that list (cross-origin fetch of `cities.json`) and hides the 🌀 button until `baoding` is in it, so the button never looks broken. `?tele=1` forces it on for local tests.
+After the PR is merged and deployed, the button and the in-world portal appear by themselves.
 
 ## Layout
 
