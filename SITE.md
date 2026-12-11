@@ -4,6 +4,13 @@ GitHub repo: https://github.com/jimmyannn/baoding-old-city
 GitHub Pages: https://jimmyannn.github.io/baoding-old-city/
 Freebuff Sites: https://baoding-old-city-e2vleb.freebuff.site (project id `bae16663-bc3c-4f61-8d00-efb0b0316d58`)
 
+## Teleport
+
+The page loads `https://ruanhoo.github.io/teleport/teleport.js` and registers as `baoding`.
+PR that adds Baoding to the shared city list (and lets cities live outside `ruanhoo.github.io`):
+https://github.com/ruanhoo/teleport/pull/1
+Until that PR is merged, the 🌀 button on this page cannot open the picker: the hub only accepts messages from `ruanhoo.github.io`.
+
 ## Layout
 
 - `main` branch — source: `baoding/` (the site) plus `worker.js` and `sites.manifest.json` for the Freebuff Sites deploy.
