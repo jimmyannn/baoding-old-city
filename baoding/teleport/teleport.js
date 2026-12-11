@@ -7,9 +7,9 @@
 (() => {
   'use strict';
   const OFFICIAL = 'https://ruanhoo.github.io/teleport/';
-  // This file can sit next to a copy of the hub, for cities the shared list does not know yet.
+  // The shared hub only accepts pages on its own site, so this page always uses the copy next to it.
   const LOCAL = document.currentScript ? new URL('./', document.currentScript.src).href : OFFICIAL;
-  let HUB = OFFICIAL;
+  let HUB = LOCAL;
   try { const h = new URLSearchParams(location.search).get('hub'); if (h && /^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?\//.test(h)) HUB = h; } catch (e) { /* ignore */ }
   let HUB_ORIGIN = new URL(HUB).origin;
   const T = {
@@ -107,15 +107,7 @@
       document.body.appendChild(toast); setTimeout(() => { toast.style.opacity = '0'; }, 4200); setTimeout(() => toast.remove(), 4800);
     });
   }
-  // Prefer the shared hub. Until this city is on its list, use the copy next to this page.
-  function pickHub() {
-    if (HUB !== OFFICIAL) return;
-    const useLocal = () => { HUB = LOCAL; HUB_ORIGIN = new URL(HUB).origin; };
-    fetch(`${OFFICIAL}cities.json`, { cache: 'no-cache' }).then((r) => r.json())
-      .then((j) => { if (!(j.cities || []).some((c) => c.id === state.here)) useLocal(); })
-      .catch(useLocal);
-  }
-  function init(opts) { state.here = opts.here; state.getLang = opts.getLang || state.getLang; pickHub(); ensureDom(); addButton(); arrival(); }
+  function init(opts) { state.here = opts.here; state.getLang = opts.getLang || state.getLang; ensureDom(); addButton(); arrival(); }
   function refresh() { label(); if (state.ready && state.frame && state.frame.classList.contains('show')) post({ type: 'teleport:lang', lang: lang() }); }
 
   // the in-world portal: a stone ring with a swirling middle. (X, Y) is its base on screen, k the zoom.

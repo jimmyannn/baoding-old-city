@@ -7,11 +7,11 @@ Freebuff Sites: https://baoding-old-city-e2vleb.freebuff.site (project id `bae16
 ## Teleport
 
 The page loads its own copy of the Teleport client from `teleport/teleport.js` and registers as `baoding`.
-It uses the shared hub at https://ruanhoo.github.io/teleport/ when Baoding is on that list, and the copy of the hub in `teleport/` until then.
-`teleport/cities.json` is the same list plus `baoding`, so the 🌀 button and the in-world portal work now.
+It always opens the copy of the hub in `teleport/`, because the shared hub at https://ruanhoo.github.io/teleport/ only accepts pages on its own site.
+`teleport/cities.json` is the shared list, so the 🌀 button and the in-world portal work.
 PR that adds Baoding to the shared list and narrows the origin checks to listed cities:
 https://github.com/ruanhoo/teleport/pull/1
-After it merges, the page switches to the shared hub by itself; the local copy can stay as a fallback.
+It is merged, so other cities can now send visitors here. Update `teleport/cities.json` when the shared list changes.
 
 ## Layout
 
